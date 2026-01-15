@@ -18,11 +18,16 @@ def day_05_current_month() -> str:
     hoje = datetime.today()
     return hoje.replace(day=5).strftime("%d/%m/%Y")
 
+def get_name() -> str:
+    print("Digite o nome do cliente para o qual está sendo gerado o faturamento:")
+    return input()
+
+def get_responsavel() -> str:
+    print("Digite o nome do responsável pelo faturamento:")
+    return input()
+
 
 class FaturamentoML:
-    NAME = ""
-    RESPONSAVEL = ""
-
     def __init__(self) -> None:
         self.armazenamento_full = 0.0
         self.coleta_full = 0.0
@@ -30,6 +35,8 @@ class FaturamentoML:
         self.publicidade = 0.0
         self.current_fechamento = current_fechamento()
         self.data_primeira_parcela = day_05_current_month()
+        self.name = get_name()
+        self.responsavel = get_responsavel()
 
     def to_row(self, value: float, description: str) -> list[Any]:
         return [
@@ -40,12 +47,12 @@ class FaturamentoML:
             "Débito",
             "",
             1,
-            f"{description} - {self.NAME}",
+            f"{description} - {self.name}",
             value,
             description,
-            self.RESPONSAVEL,
+            self.responsavel,
             "Pago",
-            self.NAME,
+            self.name,
             "Mercado Livre",
             "",
         ]
