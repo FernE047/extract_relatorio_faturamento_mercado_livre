@@ -4,6 +4,58 @@ import warnings
 from openpyxl import load_workbook
 from os import listdir
 
+def current_fechamento() -> str:
+    from datetime import datetime, timedelta
+    hoje = datetime.today()
+    primeiro_dia_mes_atual = hoje.replace(day=1)
+    ultimo_dia_mes_anterior = primeiro_dia_mes_atual - timedelta(days=1)
+    return ultimo_dia_mes_anterior.strftime("%Y%m")
+
+def day_05_current_month() -> str:
+    from datetime import datetime
+    hoje = datetime.today()
+    return hoje.replace(day=5).strftime("%d/%m/%Y")
+
+class FaturamentoML:
+    NAME = ""
+    RESPONSAVEL = ""
+
+    def __init__(self) -> None:
+        self.armazenamento_full = 0.0
+        self.coleta_full = 0.0
+        self.devolucao = 0.0
+        self.publicidade = 0.0
+        self.current_fechamento = current_fechamento()
+        self.data_primeira_parcela = day_05_current_month()
+
+    def to_row(self, value:float, description:str) -> list[Any]:
+        return [
+            "",
+            self.current_fechamento,
+            self.data_primeira_parcela,
+            self.data_primeira_parcela,
+            "Débito",
+            "",
+            1,
+            f"{description} - {self.NAME}",
+            value,
+            description,
+            self.RESPONSAVEL,
+            "Pago",
+            self.NAME,
+            "Mercado Livre",
+            ""
+        ]
+
+    def to_rows(self) -> list[Any]:
+        rows: list[Any] = []
+        rows.append(self.to_row(self.armazenamento_full, "Armazenamento Full"))
+        rows.append(self.to_row(self.coleta_full, "Coleta Full"))
+        rows.append(self.to_row(self.devolucao, "Devolução"))
+        rows.append(self.to_row(self.publicidade, "Publicidade"))
+        return rows
+
+
 def remove_headers(data: list[Any]) -> None:
     if not data:
         return
@@ -43,10 +95,12 @@ def save_to_csv(data: list[Any]) -> None:
         writer = csv.writer(file)
         writer.writerows(data)
 
+def filter_gastos_data(faturamentos: list[Any]) -> FaturamentoML: ...
+
 def main() -> None:
     faturamentos = get_faturamentos_sheet()
     data = filter_gastos_data(faturamentos)
-    save_to_csv(data)
+    save_to_csv(data.to_rows())
 
 if __name__ == "__main__":
     main()
