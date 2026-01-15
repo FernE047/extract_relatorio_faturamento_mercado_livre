@@ -58,6 +58,7 @@ class FaturamentoML:
             self.name,
             "Mercado Livre",
             "",
+            "true"
         ]
 
     def to_rows(self) -> list[Any]:
