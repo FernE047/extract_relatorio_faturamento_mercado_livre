@@ -1,0 +1,1 @@
+# open the faturamentos inside the data and convert to csv with our gastos format
