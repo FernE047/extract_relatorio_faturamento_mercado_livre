@@ -152,9 +152,22 @@ def filter_description(
     raise ValueError(f"Descrição não mapeada: {descricao}")
 
 
+def is_data_valid(data: datetime) -> bool:
+    today = datetime.today()
+    first_day_of_current_month = datetime(today.year, today.month, 1)
+    last_day_of_previous_month = first_day_of_current_month - timedelta(days=1)
+    first_day_of_previous_month = datetime(
+        last_day_of_previous_month.year, last_day_of_previous_month.month, 1
+    )
+    return first_day_of_previous_month <= data and data <= last_day_of_previous_month
+
+
 def filter_gastos_data(faturamentos: list[Any]) -> FaturamentoML:
     faturamento_ml = FaturamentoML()
     for row in faturamentos:
+        date: datetime = row[1]
+        if not is_data_valid(date):
+            continue
         descricao = str(row[3]).strip()
         value = float(row[7])
         filter_description(descricao, faturamento_ml, value)
