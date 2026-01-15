@@ -18,9 +18,11 @@ def day_05_current_month() -> str:
     hoje = datetime.today()
     return hoje.replace(day=5).strftime("%d/%m/%Y")
 
+
 def get_name() -> str:
     print("Digite o nome do cliente para o qual está sendo gerado o faturamento:")
     return input()
+
 
 def get_responsavel() -> str:
     print("Digite o nome do responsável pelo faturamento:")
@@ -39,6 +41,7 @@ class FaturamentoML:
         self.responsavel = get_responsavel()
 
     def to_row(self, value: float, description: str) -> list[Any]:
+        value_str = f"{value:.2f}".replace(".", ",")
         return [
             "",
             self.current_fechamento,
@@ -48,7 +51,7 @@ class FaturamentoML:
             "",
             1,
             f"{description} - {self.name}",
-            value,
+            value_str,
             description,
             self.responsavel,
             "Pago",
