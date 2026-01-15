@@ -1,13 +1,13 @@
-import re
-from typing import Any
 import warnings
+import re
+import csv
+from datetime import datetime, timedelta
 from openpyxl import load_workbook
+from typing import Any
 from os import listdir
 
 
 def current_fechamento() -> str:
-    from datetime import datetime, timedelta
-
     hoje = datetime.today()
     primeiro_dia_mes_atual = hoje.replace(day=1)
     ultimo_dia_mes_anterior = primeiro_dia_mes_atual - timedelta(days=1)
@@ -15,8 +15,6 @@ def current_fechamento() -> str:
 
 
 def day_05_current_month() -> str:
-    from datetime import datetime
-
     hoje = datetime.today()
     return hoje.replace(day=5).strftime("%d/%m/%Y")
 
@@ -103,8 +101,6 @@ def get_faturamentos_sheet() -> list[Any]:
 
 
 def save_to_csv(data: list[Any]) -> None:
-    import csv
-
     with open("out/faturamentos.csv", mode="w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerows(data)
