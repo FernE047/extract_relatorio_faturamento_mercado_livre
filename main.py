@@ -58,7 +58,7 @@ class FaturamentoML:
             self.name,
             "Mercado Livre",
             "",
-            "true"
+            "true",
         ]
 
     def to_rows(self) -> list[Any]:
@@ -133,7 +133,10 @@ def filter_description(
     ]:
         faturamento_ml.armazenamento_full += value
         return
-    if descricao == "tarifa por campanha de publicidade - product ads":
+    if descricao in [
+        "tarifa por campanha de publicidade - product ads",
+        "cancelamento da tarifa por campanha de publicidade - product ads",
+    ]:
         faturamento_ml.publicidade += value
         return
     if descricao in [
@@ -158,6 +161,9 @@ def filter_description(
         "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
         "tarifa por envio interno ao município",
         "cancelamento da tarifa de manutenção da minha página",
+        "tarifa do mercado envios",
+        "cancelamento da tarifa por envios no mercado livre",
+        "tarifa de venda",
     ]:
         return
     raise ValueError(f"Descrição não mapeada: {descricao}")
