@@ -1,0 +1,42 @@
+{
+    "COLETA_FULL_CASES": [
+        "custo do serviço de coleta full",
+        "custo por retirada de estoque full"
+    ],
+    "ARMAZENAMENTO_FULL_CASES": [
+        "tarifa pelo serviço de armazenamento full",
+        "tarifa por estoque antigo no full"
+    ],
+    "PUBLICIDADE_CASES": [
+        "tarifa por campanha de publicidade - product ads",
+        "cancelamento da tarifa por campanha de publicidade - product ads"
+    ],
+    "DEVOLUCAO_CASES": [
+        "tarifa de devolução",
+        "tarifa de devolução por envio externo ou intermunicipal",
+        "cancelamento da tarifa por devolução"
+    ],
+    "OUTROS_CASES": [
+        "cancelamento da tarifa de devolução por envio externo ou intermunicipal",
+        "cancelamento da tarifa de envio extra ou intermunicipal",
+        "cancelamento da tarifa de manutenção da minha página",
+        "cancelamento da tarifa por envios no mercado livre",
+        "cancelamento do custo por cobrar no mercado pago",
+        "cancelamento do custo por vender no mercado livre",
+        "cancelamento do taxa de parcelamento",
+        "cancelamento da taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador],",
+        "cancelamento da taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
+        "custo por cobrar no mercado pago",
+        "custo por vender no mercado livre",
+        "custo de gestão da venda",
+        "tarifa de envio extra ou intermunicipal",
+        "tarifa de manutenção da minha página",
+        "tarifa por envio interno ao município",
+        "tarifa do mercado envios",
+        "tarifa de venda",
+        "taxa de parcelamento",
+        "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador],",
+        "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
+        "taxa debitada do dinheiro como garantia do programa benefício de reputação"
+    ]
+}
