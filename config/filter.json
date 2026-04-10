@@ -1,11 +1,14 @@
 {
     "COLETA_FULL_CASES": [
         "custo do serviço de coleta full",
-        "custo por retirada de estoque full"
+        "custo por retirada de estoque full",
+        "custo por inconformidade no envios full",
+        "cancelamento da tarifa por serviço de coleta full"
     ],
     "ARMAZENAMENTO_FULL_CASES": [
         "tarifa pelo serviço de armazenamento full",
-        "tarifa por estoque antigo no full"
+        "tarifa por estoque antigo no full",
+        "custo por exceder espaço no full"
     ],
     "PUBLICIDADE_CASES": [
         "tarifa por campanha de publicidade - product ads",
@@ -37,6 +40,7 @@
         "taxa de parcelamento",
         "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador],",
         "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
-        "taxa debitada do dinheiro como garantia do programa benefício de reputação"
+        "taxa debitada do dinheiro como garantia do programa benefício de reputação",
+        "tarifa por diferenças nas medidas e no peso do pacote"
     ]
 }

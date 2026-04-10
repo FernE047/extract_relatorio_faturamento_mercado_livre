@@ -1,12 +1,12 @@
-import json
-from pathlib import Path
-import warnings
-import re
-import csv
 from datetime import datetime, timedelta
 from openpyxl import load_workbook
+from pathlib import Path
 from typing import Any
 from os import listdir
+import warnings
+import json
+import csv
+import re
 
 INPUT_FOLDER = Path("data")
 OUT_FOLDER = Path("out")
@@ -48,30 +48,20 @@ class FaturamentoML:
     def to_row(self, value: float, description: str) -> list[Any]:
         value_str = f"{value:.2f}".replace(".", ",")
         return [
-            "",
-            self.current_fechamento,
-            self.data_primeira_parcela,
-            self.data_primeira_parcela,
-            "Débito",
-            "",
-            1,
             f"{description} - {self.name}",
             value_str,
-            description,
-            self.responsavel,
-            "Pago",
-            self.name,
-            "Mercado Livre",
-            "",
-            "true",
         ]
 
     def to_rows(self) -> list[Any]:
         rows: list[Any] = []
-        rows.append(self.to_row(self.armazenamento_full, "Armazenamento Full"))
-        rows.append(self.to_row(self.coleta_full, "Coleta Full"))
-        rows.append(self.to_row(self.devolucao, "Devolução"))
-        rows.append(self.to_row(self.publicidade, "Publicidade"))
+        if self.armazenamento_full != 0:
+            rows.append(self.to_row(self.armazenamento_full, "Armazenamento Full"))
+        if self.coleta_full != 0:
+            rows.append(self.to_row(self.coleta_full, "Coleta Full"))
+        if self.devolucao != 0:
+            rows.append(self.to_row(self.devolucao, "Devolução"))
+        if self.publicidade != 0:
+            rows.append(self.to_row(self.publicidade, "Publicidade"))
         return rows
 
 
@@ -121,9 +111,14 @@ def save_to_csv(responsavel: Path, data: list[Any]) -> None:
         print(f"Casos não implementados para {responsavel}:")
         for case in NOT_IMPLEMENTED_CASES:
             print(case)
-        raise NotImplementedError(f"Existem casos não implementados para {responsavel}.")
-    responsavel.mkdir(parents=True, exist_ok=True)
-    with open(responsavel / "faturamentos.csv", mode="w", newline="", encoding="utf-8") as file:
+        raise NotImplementedError(
+            f"Existem casos não implementados para {responsavel}."
+        )
+    output_path = OUT_FOLDER / responsavel.stem
+    output_path.mkdir(parents=True, exist_ok=True)
+    with open(
+        output_path / "faturamentos.csv", mode="w", newline="", encoding="utf-8"
+    ) as file:
         writer = csv.writer(file)
         writer.writerows(data)
 
@@ -156,10 +151,10 @@ def is_data_valid(data: datetime) -> bool:
     first_day_of_previous_month = datetime(
         last_day_of_previous_month.year, last_day_of_previous_month.month, 1
     )
-    # return first_day_of_previous_month <= data <= last_day_of_previous_month
-    a = first_day_of_previous_month - timedelta(days=1)
-    b = datetime(a.year, a.month, 1)
-    return b <= data <= a
+    return first_day_of_previous_month <= data <= last_day_of_previous_month
+    #a = first_day_of_previous_month - timedelta(days=1)
+    #b = datetime(a.year, a.month, 1)
+    #return b <= data <= a
 
 
 def filter_gastos_data(faturamentos: list[Any], faturamento_ml: FaturamentoML) -> None:
@@ -192,8 +187,11 @@ def main() -> None:
             faturamento = FaturamentoML(responsavel.name, cliente.name)
             calculate_fechamento(faturamento)
             lines.extend(faturamento.to_rows())
-        save_to_csv(responsavel,lines)
-        print(f"Dados de faturamento para {responsavel.name} processados e salvos com sucesso.")
+        save_to_csv(responsavel, lines)
+        print(
+            f"Dados de faturamento para {responsavel.name} processados e salvos com sucesso."
+        )
+
 
 if __name__ == "__main__":
     main()
