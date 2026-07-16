@@ -12,12 +12,8 @@ INPUT_FOLDER = Path("data")
 OUT_FOLDER = Path("out")
 CONFIG_FOLDER = Path("config")
 with open(CONFIG_FOLDER / "filter.json", "r", encoding="utf-8") as filters_file:
-    filters = json.load(filters_file)
-COLETA_FULL_CASES = tuple(filters["COLETA_FULL_CASES"])
-ARMAZENAMENTO_FULL_CASES = tuple(filters["ARMAZENAMENTO_FULL_CASES"])
-PUBLICIDADE_CASES = tuple(filters["PUBLICIDADE_CASES"])
-DEVOLUCAO_CASES = tuple(filters["DEVOLUCAO_CASES"])
-OUTROS_CASES = tuple(filters["OUTROS_CASES"])
+    FILTERS = json.load(filters_file)
+FILTER_KEYS = FILTERS.keys()
 NOT_IMPLEMENTED_CASES: set[str] = set()
 
 
@@ -35,15 +31,22 @@ def day_05_current_month() -> str:
 
 class FaturamentoML:
     def __init__(self, responsavel: str, cliente: str) -> None:
-        self.armazenamento_full = 0.0
-        self.coleta_full = 0.0
-        self.devolucao = 0.0
-        self.publicidade = 0.0
+        self.values: dict[str, float] = {}
+        for key in FILTER_KEYS:
+            self.values[key] = 0
         self.current_fechamento = current_fechamento()
         self.data_primeira_parcela = day_05_current_month()
         self.responsavel = responsavel
         self.name = cliente
         self.sheets_path = INPUT_FOLDER / responsavel / cliente
+
+    def increase_value(self, description: str, value: float) -> None:
+        descricao = description.lower()
+        for key in FILTER_KEYS:
+            if descricao in FILTERS[key]:
+                self.values[key] += value
+                return
+        NOT_IMPLEMENTED_CASES.add(descricao)
 
     def to_row(self, value: float, description: str) -> list[Any]:
         value_str = f"{value:.2f}".replace(".", ",")
@@ -54,14 +57,10 @@ class FaturamentoML:
 
     def to_rows(self) -> list[Any]:
         rows: list[Any] = []
-        if self.armazenamento_full != 0:
-            rows.append(self.to_row(self.armazenamento_full, "Armazenamento Full"))
-        if self.coleta_full != 0:
-            rows.append(self.to_row(self.coleta_full, "Coleta Full"))
-        if self.devolucao != 0:
-            rows.append(self.to_row(self.devolucao, "Devolução"))
-        if self.publicidade != 0:
-            rows.append(self.to_row(self.publicidade, "Publicidade"))
+        for key in FILTER_KEYS:
+            value = self.values[key]
+            if value != 0:
+                rows.append(self.to_row(value, key))
         return rows
 
 
@@ -123,27 +122,6 @@ def save_to_csv(responsavel: Path, data: list[Any]) -> None:
         writer.writerows(data)
 
 
-def filter_description(
-    description: str, faturamento_ml: FaturamentoML, value: float
-) -> None:
-    descricao = description.lower()
-    if descricao in COLETA_FULL_CASES:
-        faturamento_ml.coleta_full += value
-        return
-    if descricao in ARMAZENAMENTO_FULL_CASES:
-        faturamento_ml.armazenamento_full += value
-        return
-    if descricao in PUBLICIDADE_CASES:
-        faturamento_ml.publicidade += value
-        return
-    if descricao in DEVOLUCAO_CASES:
-        faturamento_ml.devolucao += value
-        return
-    if descricao in OUTROS_CASES:
-        return
-    NOT_IMPLEMENTED_CASES.add(descricao)
-
-
 def is_data_valid(data: datetime) -> bool:
     today = datetime.today()
     first_day_of_current_month = datetime(today.year, today.month, 1)
@@ -152,9 +130,9 @@ def is_data_valid(data: datetime) -> bool:
         last_day_of_previous_month.year, last_day_of_previous_month.month, 1
     )
     return first_day_of_previous_month <= data <= last_day_of_previous_month
-    #a = first_day_of_previous_month - timedelta(days=1)
-    #b = datetime(a.year, a.month, 1)
-    #return b <= data <= a
+    # a = first_day_of_previous_month - timedelta(days=1)
+    # b = datetime(a.year, a.month, 1)
+    # return b <= data <= a
 
 
 def filter_gastos_data(faturamentos: list[Any], faturamento_ml: FaturamentoML) -> None:
@@ -164,7 +142,7 @@ def filter_gastos_data(faturamentos: list[Any], faturamento_ml: FaturamentoML) -
             continue
         descricao = str(row[3]).strip()
         value = float(row[7])
-        filter_description(descricao, faturamento_ml, value)
+        faturamento_ml.increase_value(descricao, value)
 
 
 def calculate_fechamento(faturamento: FaturamentoML) -> None:
@@ -178,6 +156,7 @@ def calculate_fechamento(faturamento: FaturamentoML) -> None:
 def main() -> None:
     lines: list[list[Any]] = []
     for responsavel in INPUT_FOLDER.iterdir():
+        lines = []
         if not responsavel.is_dir():
             continue
         for cliente in responsavel.iterdir():
