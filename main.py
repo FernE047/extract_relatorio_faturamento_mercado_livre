@@ -1,12 +1,13 @@
+import csv
+import json
+import re
+import warnings
 from datetime import datetime, timedelta
-from openpyxl import load_workbook
+from os import listdir
 from pathlib import Path
 from typing import Any
-from os import listdir
-import warnings
-import json
-import csv
-import re
+
+from openpyxl import load_workbook
 
 INPUT_FOLDER = Path("data")
 OUT_FOLDER = Path("out")

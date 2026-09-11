@@ -8,49 +8,58 @@
     "Armazenamento Full": [
         "tarifa pelo serviço de armazenamento full",
         "tarifa por estoque antigo no full",
-        "custo por exceder espaço no full"
+        "custo por exceder espaço no full",
+        "cancelamento do custo por exceder espaço no full"
     ],
     "Publicidade": [
         "tarifa por campanha de publicidade - product ads",
         "cancelamento da tarifa por campanha de publicidade - product ads",
-        "tarifa por campanha de publicidade de product ads"
+        "tarifa por campanha de publicidade de product ads",
+        "anulación del cargo por campaña de publicidad de products ads"
     ],
     "Devolução": [
         "tarifa de devolução",
         "tarifa de devolução por envio externo ou intermunicipal",
+        "tarifa de devolução por envio interno no município",
         "cancelamento da tarifa por devolução",
-        "tarifa de devolução por envio interno no município"
+        "cancelamento da tarifa de devolução por envio externo ou intermunicipal",
+        "cancelamento da tarifa de devolução por envio interno no município"
     ],
     "Difal": ["cobrança do diferencial de alíquota interestadual (icms-difal)"],
-    "Outros Cancelamentos":[
-        "cancelamento da tarifa de devolução por envio externo ou intermunicipal",
-        "cancelamento da tarifa por envio interno ao município",
-        "cancelamento da tarifa de envio extra ou intermunicipal",
-        "cancelamento da tarifa de manutenção da minha página",
-        "cancelamento da tarifa por envios no mercado livre",
-        "cancelamento do custo por cobrar no mercado pago",
-        "cancelamento do custo por vender no mercado livre",
-        "cancelamento do taxa de parcelamento",
-        "cancelamento da taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador],",
-        "cancelamento da taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
-        "cancelamento da taxa de recebimento",
-        "cancelamento da taxa de parcelamento",
-        "anulación del cargo por ofrecer cuotas"
-    ],
-    "Outros": [
+    "Comissão": [
         "custo por cobrar no mercado pago",
+        "cancelamento do custo por cobrar no mercado pago",
         "custo por vender no mercado livre",
-        "custo de gestão da venda",
-        "tarifa de envio extra ou intermunicipal",
-        "tarifa de manutenção da minha página",
-        "tarifa por envio interno ao município",
-        "tarifa do mercado envios",
-        "tarifa de venda",
+        "cancelamento do custo por vender no mercado livre",
         "taxa de parcelamento",
         "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador],",
         "taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
-        "taxa debitada do dinheiro como garantia do programa benefício de reputação",
+        "cancelamento do taxa de parcelamento",
+        "cancelamento da taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador],",
+        "cancelamento da taxa de parcelamento (equivalente ao acréscimo no preço pago pelo comprador)",
+        "cancelamento da taxa de parcelamento",
+        "anulación del cargo por ofrecer cuotas",
+        "taxa de recebimento",
+        "cancelamento da taxa de recebimento",
+        "tarifa de venda",
+        "custo de gestão da venda"
+    ],
+    "Extra":[
+        "tarifa de envio extra ou intermunicipal",
+        "cancelamento da tarifa de envio extra ou intermunicipal"
+    ],
+    "Envios":[
+        "tarifa do mercado envios",
+        "tarifa por envio interno ao município",
         "tarifa por diferenças nas medidas e no peso do pacote",
-        "taxa de recebimento"
+        "cancelamento da tarifa por envio interno ao município",
+        "cancelamento da tarifa por envios no mercado livre"
+    ],
+    "Minha Página": [
+        "cancelamento da tarifa de manutenção da minha página",
+        "tarifa de manutenção da minha página"
+    ],
+    "Benefício de Reputação": [
+        "taxa debitada do dinheiro como garantia do programa benefício de reputação"
     ]
 }
